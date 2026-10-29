@@ -54,7 +54,7 @@ EVENTS = {
     ],
     "Study delivery": [
         {"label": "Consent administration", "date": date(2026, 1, 27)},
-        {"label": "Pre-semester survey", "start": date(2026, 1, 27), "end": date(2026, 1, 30)},
+        {"label": "Early-semester survey", "start": date(2026, 1, 27), "end": date(2026, 1, 30)},
         # 9 AI demonstrations, ~weekly. Demo 1 was tied to the buckling lab.
         # Start is anchored to the buckling lab; end is an ESTIMATE -> verify.
         {"label": "9 AI demonstrations (~weekly, approx.)",

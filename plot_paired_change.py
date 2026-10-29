@@ -87,8 +87,8 @@ def _draw_heatmap(ax, mat: np.ndarray, n: int, title: str) -> None:
                        fontsize=FONT_SIZES["tick"] - 2)
     ax.set_yticks(range(len(FREQ_SHORT)))
     ax.set_yticklabels(FREQ_SHORT, fontsize=FONT_SIZES["tick"] - 2)
-    ax.set_xlabel("Post-semester", fontsize=FONT_SIZES["axis_label"] - 1)
-    ax.set_ylabel("Early-semester", fontsize=FONT_SIZES["axis_label"] - 1)
+    ax.set_xlabel("Post", fontsize=FONT_SIZES["axis_label"] - 1)
+    ax.set_ylabel("Pre", fontsize=FONT_SIZES["axis_label"] - 1)
     up = int(np.triu(mat, 1).sum())
     same = int(np.trace(mat))
     down = int(np.tril(mat, -1).sum())
@@ -131,7 +131,7 @@ def main() -> None:
             ax.text(v, c + 0.3, str(c), ha="center", va="bottom",
                     fontsize=FONT_SIZES["bar_label"] - 2, color="#444444")
     ax.axvline(diff.mean(), color="#d62728", linestyle="--", linewidth=1.4, zorder=3)
-    ax.set_xlabel("Change in rating (post minus early-semester)",
+    ax.set_xlabel("Change in rating (Post \u2212 Pre)",
                   fontsize=FONT_SIZES["axis_label"] - 1)
     ax.set_ylabel("Number of students", fontsize=FONT_SIZES["axis_label"] - 1)
     ax.set_xticks(values)
