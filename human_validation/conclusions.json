@@ -1,0 +1,39 @@
+{
+  "_about": "Principal descriptive conclusions tested in Appendix H (C1-C5), mapped to the codes they rest on. Each claim is one code group (a response counts if it has any code in the group). direction: 'rise' or 'fall' = a pre-to-post claim (decision rules a and b apply); 'static' = a claim about which category is most common or how two categories compare (rule a only). Wording follows Section 3 of the manuscript.",
+  "verification_categories": {
+    "independent_reconstruction": ["A1", "A5"],
+    "ai_guided_checking": ["A2"],
+    "other_self_checks": ["A3", "A4"],
+    "external_cross_reference": ["B1", "B2", "B3", "B4", "B5"],
+    "within_conversation": ["C1a", "C1b", "C1c", "C2"],
+    "limited_or_none": ["D1", "D2"]
+  },
+  "conclusions": [
+    {"id": "C1", "item": "impact_describe", "label": "Impact (Item 22)", "claims": [
+      {"text": "Positive Impact codes rose pre to post", "codes": ["IM01"], "direction": "rise"},
+      {"text": "Does Not Use AI fell pre to post", "codes": ["IM05"], "direction": "fall"},
+      {"text": "Concept clarification was the most common stated benefit at both timepoints", "codes": ["IM07"], "direction": "static"}
+    ]},
+    {"id": "C2", "item": "workflow_steps", "label": "Workflow (Item 20)", "claims": [
+      {"text": "Self-attempt-first was the most common process at both timepoints", "codes": ["WF01", "WF02"], "direction": "static"},
+      {"text": "AI-guided step-by-step use rose", "codes": ["WF03"], "direction": "rise"},
+      {"text": "Concept explanation requests rose", "codes": ["WF09"], "direction": "rise"},
+      {"text": "Markers of deliberate use rose (prompt constraints, skepticism, diagram-interpretation awareness)", "codes": ["WF18", "WF19", "WF20"], "direction": "rise"}
+    ]},
+    {"id": "C3", "item": "verify_correctness", "label": "Verification (Item 21)", "claims": [
+      {"text": "Independent verification was the most common strategy", "codes": ["A1", "A2", "A3", "A4", "A5"], "direction": "static"},
+      {"text": "Re-solving to check the AI rose", "codes": ["A1"], "direction": "rise"},
+      {"text": "Tracing the AI's steps fell", "codes": ["A2"], "direction": "fall"},
+      {"text": "External cross-referencing grew", "codes": ["B1", "B2", "B3", "B4", "B5"], "direction": "rise"},
+      {"text": "Minimal or conditional verification rose", "codes": ["D1"], "direction": "rise"}
+    ]},
+    {"id": "C4", "item": "use_change", "label": "Change in AI use (Item 23)", "claims": [
+      {"text": "No substantive change was the most common response", "codes": ["UC01"], "direction": "static"},
+      {"text": "Decreases slightly outnumbered increases", "codes": ["UC03", "UC02"], "direction": "static"}
+    ]},
+    {"id": "C5", "item": "demo_feedback", "label": "Demonstration feedback (Item 19)", "claims": [
+      {"text": "Feedback was divided on course utility (liked vs lacked)", "codes": ["DF01", "DF06"], "direction": "static"},
+      {"text": "The most common suggestion was to increase course utility", "codes": ["DF11"], "direction": "static"}
+    ]}
+  ]
+}

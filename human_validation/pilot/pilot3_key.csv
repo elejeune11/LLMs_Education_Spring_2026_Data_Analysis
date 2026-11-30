@@ -1,0 +1,4 @@
+item_id,QualID,column,source,final_codes
+P01,100104,txt_ai_use_change_post,adjudicated,UC05
+P02,100013,txt_ai_use_change_post,adjudicated,UC01
+P04,100086,txt_ai_use_change_post,unanimous,UC03;UC09

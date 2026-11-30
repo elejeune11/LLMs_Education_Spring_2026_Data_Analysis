@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind coding tool</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--soft:#eeebe4;--text:#1f1e1c;--muted:#66635c;--faint:#9a978f;--line:#dedad2;--accent:#3559c7;--danger:#b3261e;--ok:#23794a;--okbg:#dff3e6;--mid:#8a5a00;--midbg:#fbefd2;--bad:#a12a2a;--badbg:#fbe1e1;
+  --cs:62%;--cl-line:52%;--cl-head:34%;--cl-bg:94%;--cl-sel:86%;--cl-mark:80%;--cl-text:24%}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--card:#232321;--soft:#2d2d2a;--text:#ecebe8;--muted:#b0aea8;--faint:#82807a;--line:#3b3a37;--accent:#86a6f5;--danger:#f08a82;--ok:#7fd3a0;--okbg:#1f3a2a;--mid:#f2c66d;--midbg:#3d2f12;--bad:#f39a9a;--badbg:#432121;
+  --cs:45%;--cl-line:55%;--cl-head:76%;--cl-bg:17%;--cl-sel:28%;--cl-mark:34%;--cl-text:88%}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--faint)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.flagon{background:var(--midbg);color:var(--mid);border-color:var(--mid)}
+input[type=text]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+.hidden{display:none!important}
+.meta{color:var(--muted);font-size:13px}
+.none{color:var(--faint)}
+.err{color:var(--danger);font-size:13px}
+kbd{font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--card)}
+
+/* category colour: every element with --h gets its hue */
+[style*="--h"]{--c-line:hsl(var(--h) var(--s,var(--cs)) var(--cl-line));--c-head:hsl(var(--h) var(--s,var(--cs)) var(--cl-head));--c-bg:hsl(var(--h) var(--s,var(--cs)) var(--cl-bg));--c-sel:hsl(var(--h) var(--s,var(--cs)) var(--cl-sel));--c-mark:hsl(var(--h) var(--s,var(--cs)) var(--cl-mark));--c-text:hsl(var(--h) var(--s,var(--cs)) var(--cl-text))}
+
+#app{display:flex;flex-direction:column;height:100vh;max-width:1440px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line)}
+.top h1{font-size:15px;font-weight:650;margin:0}
+.dots{display:flex;gap:3px;flex:1;min-width:80px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:3px;background:var(--soft);border:1px solid var(--line);cursor:pointer}
+.dot.done{background:var(--accent);border-color:var(--accent)}
+.dot.flagged{background:var(--mid);border-color:var(--mid)}
+.dot.cur{outline:2px solid var(--text);outline-offset:1px}
+.main{flex:1;overflow:auto;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto 1fr;gap:14px}
+.respbox{grid-column:1/-1}
+.q{color:var(--text);font-size:18px;font-weight:650;line-height:1.35;margin:0 0 10px;padding:10px 14px;background:var(--soft);border-left:5px solid var(--accent);border-radius:0 10px 10px 0}
+.q b{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.resp{font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;white-space:pre-wrap;animation:pop .25s ease-out}
+.resp::selection,.resp *::selection{background:hsl(45 100% 70%);color:#1f1e1c}
+.resp mark{background:var(--c-mark);color:inherit;border-radius:4px;padding:1px 2px;cursor:pointer;box-shadow:inset 0 -2px 0 var(--c-line)}
+.resp mark.multi{box-shadow:inset 0 -3px 0 var(--text)}
+.resp mark:hover{filter:brightness(.95)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 2px 0}
+.howto{font-size:13px;color:var(--muted);margin:0 0 10px}
+.howto b{color:var(--text)}
+.cats{columns:2 270px;column-gap:12px}
+.cat{break-inside:avoid;background:var(--c-bg);border:1px solid var(--line);border-left:5px solid var(--c-line);border-radius:0 10px 10px 0;padding:6px 6px 5px;margin:0 0 10px}
+.cat h3{font-size:12px;font-weight:700;color:var(--c-head);margin:2px 6px 4px;letter-spacing:.01em}
+.tierlabel{font-size:12.5px;font-weight:700;margin:6px 0 8px}
+.code{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;cursor:pointer;user-select:none;transition:background .12s}
+.code:hover{background:var(--c-sel)}
+.code.sel{background:var(--c-sel);color:var(--c-text);font-weight:600}
+.code .box{width:16px;height:16px;border:1.5px solid var(--c-line);border-radius:4px;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;background:var(--card)}
+.code.radio .box{border-radius:50%}
+.code.sel .box{background:var(--c-line)}
+.code .id{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--c-head);min-width:34px;opacity:.85}
+.code kbd{margin-left:auto}
+.tag{white-space:nowrap;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--card)}
+.code .tag{margin-left:auto}.code .tag+kbd{margin-left:4px}
+.side{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:10px}
+.det{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c-line,var(--line));border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.det h4{margin:0 0 6px;font-size:14px;color:var(--c-head,var(--text))}
+.det b{color:var(--text)}
+.det p{margin:0 0 6px}
+.rules{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--muted)}
+.rules summary{cursor:pointer;color:var(--text);font-weight:650}
+.rules ul{margin:6px 0 0;padding-left:16px}
+.rules li{margin-bottom:3px}
+
+.bottom{border-top:1px solid var(--line);padding:10px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:28px}
+.chip{background:var(--c-sel);color:var(--c-text);border-left:4px solid var(--c-line);border-radius:0 6px 6px 0;padding:3px 9px;font-size:12.5px;font-weight:600}
+.chip .ev{font-weight:400;opacity:.8}
+.btns{display:flex;gap:6px;align-items:center}
+.notes{grid-column:1/-1}
+.foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+
+@media (max-width:860px){#app{height:auto}.main{grid-template-columns:minmax(0,1fr);overflow:visible}.side{position:static}.bottom{position:sticky;bottom:0}.resp{font-size:19px}}
+
+.start{max-width:600px;margin:7vh auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.start h2{margin:0 0 6px;font-size:22px}
+.start p{color:var(--muted)}
+.why{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--text)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.steps div{background:var(--soft);border-radius:10px;padding:10px;font-size:12.5px;color:var(--muted)}
+.steps b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.review{padding:16px 18px;overflow:auto;flex:1}
+.review h2{font-size:18px;margin:0 0 6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
+.chiprow{display:flex;flex-wrap:wrap;gap:4px}
+.chiprow .chip{font-size:11.5px;padding:1px 7px}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:650;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}.b-mid{background:var(--midbg);color:var(--mid)}.b-bad{background:var(--badbg);color:var(--bad)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:130px}
+.stat .n{font-size:24px;font-weight:700}
+.stat .l{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="start" class="start">
+  <h2>Blind coding</h2>
+  <p id="startInfo" style="margin-top:0"></p>
+  <div class="why"><b>Why this matters.</b> Three AI models coded every survey response in this study. Reviewers asked the obvious question: would a person reading the same responses agree? Your codes are that check. Each response you code is direct evidence for, or against, the paper's findings.</div>
+  <div class="steps">
+    <div><b>1 · Read</b>The response is shown large at the top.</div>
+    <div><b>2 · Highlight + tick</b>Drag over the words that justify a code, then click the code (or press its key).</div>
+    <div><b>3 · Next</b>Press Enter. <span id="step3end">At the end, compare your codes with the AI.</span></div>
+  </div>
+  <p style="font-size:13px;margin:0">Highlighting is optional but it makes the later review much faster. Save your progress whenever you stop.</p>
+  <div class="meta" style="margin:12px 0 4px">Your initials</div>
+  <input type="text" id="coder" placeholder="AD" maxlength="10">
+  <div class="row">
+    <button class="primary" id="begin">Start coding</button>
+    <label class="meta" style="cursor:pointer"><input type="file" id="loadFile" accept=".json" class="hidden"><span style="text-decoration:underline">Resume from a saved progress file</span></label>
+  </div>
+  <div class="err" id="startErr" style="margin-top:8px"></div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="top">
+    <h1 id="title"></h1>
+    <div class="dots" id="dots" title="Click a square to jump to that response"></div>
+    <span class="meta" id="count"></span>
+    <button id="reviewBtn">Review all</button>
+    <button id="saveBtn">Save progress</button>
+  </div>
+
+  <div id="coding" class="main">
+    <div class="respbox">
+      <p class="q"><b>Question shown to students · <span id="itemId"></span></b><span id="qtext"></span></p>
+      <div class="resp" id="resp"></div>
+      <p class="hint" id="hint">Tip: drag across words in the response, then click a code (or press its key) to tie the highlight to that code. Click a highlight to remove it.</p>
+    </div>
+    <div>
+      <p class="howto" id="howto"></p>
+      <div id="picker"></div>
+    </div>
+    <div class="side">
+      <div class="det" id="det"></div>
+      <details class="rules" id="rulesBox" open><summary>Coding rules</summary><ul id="rules"></ul></details>
+    </div>
+  </div>
+
+  <div id="codingBottom" class="bottom">
+    <div class="chips" id="chips"></div>
+    <div class="btns">
+      <button id="flag" title="Shortcut: Shift+F">Flag for review</button>
+      <button id="prev" title="Shortcut: left arrow">Back</button>
+      <button class="primary" id="next" title="Shortcut: Enter">Next →</button>
+    </div>
+    <div class="notes"><input type="text" id="notes" placeholder="Notes (required if you use an Other code; otherwise optional)"></div>
+    <div class="foot meta"><span class="err" id="err"></span><span><kbd>Enter</kbd> next · <kbd>←</kbd> back · <kbd>Shift</kbd>+<kbd>F</kbd> flag · code keys shown on each code</span></div>
+  </div>
+
+  <div id="review" class="review hidden">
+    <h2 id="rtitle">Review your codes</h2>
+    <p class="meta" id="rsub">Click a row to go back and change it. When every response is coded, export your results (CSV).</p>
+    <div class="stats hidden" id="stats"></div>
+    <table><thead id="rhead"></thead><tbody id="rtable"></tbody></table>
+    <div class="row">
+      <button id="backBtn">Back to coding</button>
+      <span style="flex:1"></span>
+      <label id="keyLabel" class="hidden" style="cursor:pointer"><input type="file" id="keyFile" accept=".csv" class="hidden"><span class="meta" style="text-decoration:underline">Compare with AI codes (load the answer key from Emma)</span></label>
+      <button class="primary" id="exportBtn">Export results (CSV)</button>
+    </div>
+    <div class="err" id="rerr" style="margin-top:8px"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+const S = {coder:"", i:0, ans:{}, hover:null, t0:null, dirty:false, exported:false, locked:false, key:null, milestones:{}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cur = () => DATA.items[S.i];
+const cb = item => DATA.codebooks[item];
+const codeById = (item,id) => cb(item).codes.find(c=>c.id===id);
+const isOther = c => /other/i.test(c.name);
+const HUES=[212,152,28,276,346,188,96,320,48,248,8,170];
+const KEYS="1234567890qwertyuiopasdghjklzxcvbnm";
+function ans(id){const a=(S.ans[id] ||= {codes:[],spans:[],flag:false,notes:"",seconds:0,coded_at:""}); a.spans ||= []; return a}
+
+function hueStyle(item,c){
+  const cats=[...new Set(cb(item).codes.map(x=>x.category))];
+  const gray=/uncodable|not applicable/i.test(c.category);
+  return `--h:${HUES[cats.indexOf(c.category)%HUES.length]};${gray?"--s:0%;":""}`;
+}
+const keyOf = (item,id) => KEYS[cb(item).codes.findIndex(c=>c.id===id)] || "";
+
+/* Same rules as validate() in run_llm_coding.py */
+function validate(item, a){
+  const C=cb(item), codes=a.codes, ex=C.exclusive_codes||[];
+  if(codes.length < (C.min_codes||1)) return "Tick at least one code.";
+  for(const e of ex) if(codes.includes(e) && codes.length>1) return `${e} is standalone and can't be combined with other codes.`;
+  if(C.tier_rules){
+    for(const [tier,r] of Object.entries(C.tier_rules)){
+      const n=codes.filter(id=>codeById(item,id).tier===tier).length;
+      if(n<r.min) return tier==="T1"?"Pick one overall (Tier 1) code.":`Tier ${tier} needs at least ${r.min} code(s).`;
+      if(r.max!==null && n>r.max) return `Tier ${tier} allows at most ${r.max} code(s).`;
+    }
+  }
+  if(codes.some(id=>isOther(codeById(item,id))) && !a.notes.trim()) return "You used an Other code: describe it in the notes.";
+  return "";
+}
+
+/* current text selection inside the response, as character offsets */
+function selectionSpan(){
+  const sel=window.getSelection(); if(!sel || sel.rangeCount===0 || sel.isCollapsed) return null;
+  const r=sel.getRangeAt(0), box=$("resp");
+  if(!box.contains(r.startContainer) || !box.contains(r.endContainer)) return null;
+  const off=(node,o)=>{const x=document.createRange(); x.selectNodeContents(box); x.setEnd(node,o); return x.toString().length};
+  let s=off(r.startContainer,r.startOffset), e=off(r.endContainer,r.endOffset);
+  const t=cur().text; while(s<e && /\s/.test(t[s])) s++; while(e>s && /\s/.test(t[e-1])) e--;
+  return e>s ? {start:s,end:e} : null;
+}
+
+function choose(code){
+  if(S.locked) return;
+  const it=cur(), C=cb(it.item), a=ans(it.item_id), ex=C.exclusive_codes||[], c=codeById(it.item,code);
+  const span=selectionSpan();
+  let set=new Set(a.codes);
+  if(set.has(code) && !span) set.delete(code);
+  else if(!set.has(code)){
+    if(ex.includes(code)) set=new Set();
+    else ex.forEach(x=>set.delete(x));
+    if(C.tier_rules && c.tier==="T1") C.codes.filter(x=>x.tier==="T1").forEach(x=>set.delete(x.id));
+    set.add(code);
+  }
+  if(span && set.has(code)) a.spans.push({code,start:span.start,end:span.end});
+  const order=C.codes.map(x=>x.id);
+  a.codes=[...set].sort((x,y)=>order.indexOf(x)-order.indexOf(y));
+  a.spans=a.spans.filter(s=>set.has(s.code));
+  window.getSelection()?.removeAllRanges();
+  S.hover=code; S.dirty=true; $("err").textContent=""; render();
+}
+
+function renderResp(it,a){
+  const t=it.text, b=new Set([0,t.length]); a.spans.forEach(s=>{b.add(s.start);b.add(s.end)});
+  const pts=[...b].sort((x,y)=>x-y); let h="";
+  for(let k=0;k<pts.length-1;k++){
+    const x=pts[k], y=pts[k+1], cov=a.spans.map((s,j)=>[s,j]).filter(([s])=>s.start<=x && s.end>=y);
+    const seg=esc(t.slice(x,y));
+    if(!cov.length){h+=seg;continue}
+    const c=codeById(it.item,cov[cov.length-1][0].code);
+    h+=`<mark data-sp="${cov.map(z=>z[1]).join(",")}" class="${new Set(cov.map(z=>z[0].code)).size>1?"multi":""}" style="${hueStyle(it.item,c)}" title="${esc(cov.map(z=>z[0].code).join(" + "))} (click to remove)">${seg}</mark>`;
+  }
+  $("resp").innerHTML=h;
+}
+
+function codeRow(item,c,sel,radio){
+  const ex=(cb(item).exclusive_codes||[]).includes(c.id), k=keyOf(item,c.id);
+  return `<div class="code ${sel?"sel":""} ${radio?"radio":""}" data-c="${c.id}" style="${hueStyle(item,c)}"><span class="box">${sel&&!radio?"✓":""}</span><span class="id">${c.id}</span><span>${esc(c.name)}</span>${ex?'<span class="tag">use alone</span>':isOther(c)?'<span class="tag">add note</span>':""}${k?`<kbd>${k}</kbd>`:""}</div>`;
+}
+function cats(item, codes, sel, radio){
+  const order=[], by={};
+  codes.forEach(c=>{(by[c.category] ||= (order.push(c.category),[])).push(c)});
+  return order.map(k=>`<div class="cat" style="${hueStyle(item,by[k][0])}"><h3>${esc(k)}</h3>${by[k].map(c=>codeRow(item,c,sel.has(c.id),radio)).join("")}</div>`).join("");
+}
+function chip(item,id,extra=""){const c=codeById(item,id); return `<span class="chip" style="${hueStyle(item,c)}">${id} · ${esc(c.name)}${extra}</span>`}
+
+function renderDet(){
+  const it=cur(), id=S.hover, d=$("det");
+  if(!id){d.removeAttribute("style"); d.innerHTML=`<h4>Code definitions</h4><p>Hover over any code to see its full definition here.</p>`;return}
+  const c=codeById(it.item,id);
+  d.setAttribute("style",hueStyle(it.item,c));
+  d.innerHTML=`<h4>${c.id} · ${esc(c.name)}</h4><p>${esc(c.description)}</p>`+
+    (c.do_not_apply_when?`<p><b>Do not apply when:</b> ${esc(c.do_not_apply_when)}</p>`:"")+
+    (c.distinguish_from?`<p><b>Distinguish from:</b> ${esc(c.distinguish_from)}</p>`:"")+
+    (c.examples?`<p><b>Examples:</b> ${esc(c.examples)}</p>`:"");
+}
+
+function renderTop(){
+  const done=DATA.items.filter(x=>S.ans[x.item_id]?.coded_at).length;
+  $("dots").innerHTML=DATA.items.map((x,k)=>{const a=S.ans[x.item_id]; return `<span class="dot ${a?.coded_at?"done":""} ${a?.flag?"flagged":""} ${k===S.i?"cur":""}" data-k="${k}" title="${x.item_id}"></span>`}).join("");
+  const secs=DATA.items.map(x=>S.ans[x.item_id]).filter(a=>a?.coded_at).map(a=>a.seconds).sort((x,y)=>x-y);
+  const med=secs.length?secs[Math.floor(secs.length/2)]:null, left=DATA.items.length-done;
+  $("count").textContent=`${done}/${DATA.items.length} coded`+(med&&left?` · about ${Math.max(1,Math.round(med*left/60))} min left`:"");
+}
+
+function render(){
+  const it=cur(), C=cb(it.item), a=ans(it.item_id), sel=new Set(a.codes);
+  $("title").textContent=DATA.title;
+  renderTop();
+  $("qtext").textContent=C.question_text;
+  $("itemId").textContent=it.item_id;
+  renderResp(it,a);
+  const ex=(C.exclusive_codes||[]);
+  if(C.tier_rules){
+    $("howto").innerHTML=`<b>Pick exactly one overall (Tier 1) code, then tick every detail (Tier 2) code that fits.</b> Tier 2 can be empty if no specific reason is given.`;
+    $("picker").innerHTML=`<div class="tierlabel">Tier 1 · overall (pick one)</div><div class="cats">${cats(it.item,C.codes.filter(c=>c.tier==="T1"),sel,true)}</div>`+
+      `<div class="tierlabel">Tier 2 · details (tick all that apply)</div><div class="cats">${cats(it.item,C.codes.filter(c=>c.tier==="T2"),sel,false)}</div>`;
+  } else {
+    $("howto").innerHTML=`<b>Tick every code that fits, and only codes that fit.</b>`+(ex.length?` Codes marked "use alone" can't be combined with others.`:"");
+    $("picker").innerHTML=`<div class="cats">${cats(it.item,C.codes,sel,false)}</div>`;
+  }
+  $("chips").innerHTML=a.codes.length?a.codes.map(id=>{const n=a.spans.filter(s=>s.code===id).length; return chip(it.item,id,n?` <span class="ev">· ${n} highlight${n>1?"s":""}</span>`:"")}).join(""):`<span class="none">No codes ticked yet</span>`;
+  $("notes").value=a.notes;
+  $("flag").classList.toggle("flagon",a.flag);
+  $("flag").textContent=a.flag?"Flagged":"Flag for review";
+  $("prev").disabled=S.i===0;
+  $("next").textContent=S.i===DATA.items.length-1?"Finish ✓":"Next →";
+  const rules=["Base decisions on what the student wrote, not what they might have meant.","If you're unsure, still pick your best code(s) and flag the response for review."].concat(C.extra_rules||[]);
+  $("rules").innerHTML=rules.map(r=>`<li>${esc(r)}</li>`).join("");
+  renderDet();
+}
+
+function toast(msg){const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("show"),1800)}
+function milestone(){
+  const n=DATA.items.length, done=DATA.items.filter(x=>S.ans[x.item_id]?.coded_at).length, f=done/n;
+  for(const [p,msg] of [[1,"All coded. Nice work!"],[.75,"Three quarters done"],[.5,"Halfway there"],[.25,"A quarter done"]]){
+    if(f>=p && !S.milestones[p]){S.milestones[p]=1; toast(msg); break}
+  }
+}
+function tick(){ if(S.t0!==null){ans(cur().item_id).seconds+=Math.round((Date.now()-S.t0)/1000); S.t0=Date.now();} }
+
+function go(delta){
+  const it=cur(), a=ans(it.item_id);
+  a.notes=$("notes").value;
+  if(delta>0){const e=validate(it.item,a); if(e){$("err").textContent=e;return} a.coded_at ||= new Date().toISOString(); milestone();}
+  tick(); S.dirty=true;
+  if(delta>0 && S.i===DATA.items.length-1){showReview();return}
+  jump(S.i+delta);
+}
+function jump(k){ tick(); S.i=Math.max(0,Math.min(DATA.items.length-1,k)); S.hover=null; $("err").textContent=""; render(); $("coding").scrollTop=0; }
+
+function codesOf(item,list){return `<div class="chiprow">${list.map(id=>codeById(item,id)?chip(item,id):`<span class="chip">${esc(id)}</span>`).join("")}</div>`}
+function showReview(){
+  tick(); ["coding","codingBottom"].forEach(x=>$(x).classList.add("hidden")); $("review").classList.remove("hidden");
+  $("keyLabel").classList.toggle("hidden",!S.exported || !!S.key || !!DATA.no_compare);
+  if(S.key) return showComparison();
+  $("rhead").innerHTML="<tr><th>#</th><th>Response</th><th>Your codes</th><th>Flag</th><th>Notes</th></tr>";
+  $("rtable").innerHTML=DATA.items.map((it,k)=>{const a=S.ans[it.item_id]||{};
+    return `<tr class="click" data-k="${k}"><td>${it.item_id}</td><td>${esc(it.text.length>110?it.text.slice(0,110)+"…":it.text)}</td><td>${a.coded_at?codesOf(it.item,a.codes||[]):'<span class="none">not coded</span>'}</td><td>${a.flag?"yes":""}</td><td>${esc(a.notes||"")}</td></tr>`}).join("");
+}
+function hideReview(){ if(S.locked){toast("Coding is locked after comparing with the AI");return} $("review").classList.add("hidden"); ["coding","codingBottom"].forEach(x=>$(x).classList.remove("hidden")); S.t0=Date.now(); render(); }
+
+function parseCSV(text){
+  const rows=[]; let r=[], f="", q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){f+='"';i++} else q=false } else f+=ch }
+    else if(ch==='"') q=true; else if(ch===','){r.push(f);f=""} else if(ch==='\n'){r.push(f);rows.push(r);r=[];f=""} else if(ch!=='\r') f+=ch;
+  }
+  if(f||r.length){r.push(f);rows.push(r)}
+  const h=rows.shift(); return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,j)=>[k.trim(),x[j]])));
+}
+function showComparison(){
+  $("rtitle").textContent="You vs the AI";
+  $("rsub").textContent="Your coding is locked now, so these results stay a blind comparison. Differences are what the reconciliation meeting will discuss.";
+  let exact=0, jsum=0, n=0;
+  const rows=DATA.items.map(it=>{
+    const a=S.ans[it.item_id], ai=(S.key[it.item_id]||"").split(/[;,|]/).map(s=>s.trim()).filter(Boolean);
+    const A=new Set(a.codes), B=new Set(ai), inter=[...A].filter(x=>B.has(x)).length, uni=new Set([...A,...B]).size, j=uni?inter/uni:1;
+    n++; jsum+=j; if(j===1) exact++;
+    const badge=j===1?'<span class="badge b-ok">match</span>':j>0?`<span class="badge b-mid">partial · ${Math.round(j*100)}%</span>`:'<span class="badge b-bad">different</span>';
+    return `<tr><td>${it.item_id}</td><td>${esc(it.text.length>110?it.text.slice(0,110)+"…":it.text)}</td><td>${codesOf(it.item,a.codes)}</td><td>${codesOf(it.item,ai)}</td><td>${badge}</td></tr>`;
+  });
+  $("stats").classList.remove("hidden");
+  $("stats").innerHTML=`<div class="stat"><div class="n">${exact}/${n}</div><div class="l">exact matches</div></div><div class="stat"><div class="n">${Math.round(100*jsum/n)}%</div><div class="l">average overlap</div></div><div class="stat"><div class="n">${n-exact}</div><div class="l">to discuss</div></div>`;
+  $("rhead").innerHTML="<tr><th>#</th><th>Response</th><th>You</th><th>AI (final)</th><th></th></tr>";
+  $("rtable").innerHTML=rows.join("");
+  $("backBtn").classList.add("hidden"); $("exportBtn").textContent="Export results again (CSV)";
+}
+
+function download(name,text,type){
+  const u=URL.createObjectURL(new Blob([text],{type})), l=document.createElement("a");
+  l.href=u; l.download=name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+const stamp=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
+function saveProgress(){
+  tick(); ans(cur().item_id).notes=$("notes").value;
+  download(`progress_${DATA.set_id}_${S.coder}_${stamp()}.json`, JSON.stringify({set_id:DATA.set_id,coder:S.coder,i:S.i,ans:S.ans,milestones:S.milestones,saved_at:new Date().toISOString()},null,1),"application/json");
+  S.dirty=false; toast("Progress saved");
+}
+function exportCSV(){
+  const missing=DATA.items.filter(it=>!S.ans[it.item_id]?.coded_at);
+  if(missing.length){$("rerr").textContent=`${missing.length} response(s) not coded yet: ${missing.map(m=>m.item_id).join(", ")}`;return}
+  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const lines=[["set_id","item_id","item","coder","codes","flag_for_review","notes","evidence","seconds","coded_at"].join(",")];
+  DATA.items.forEach(it=>{const a=S.ans[it.item_id];
+    const ev=a.spans.map(s=>`${s.code}: ${it.text.slice(s.start,s.end)}`).join(" | ");
+    lines.push([DATA.set_id,it.item_id,it.item,S.coder,a.codes.join(";"),a.flag?1:0,a.notes,ev,a.seconds,a.coded_at].map(q).join(","))});
+  download(`human_codes_${DATA.set_id}_${S.coder}_${stamp()}.csv`, lines.join("\n"),"text/csv");
+  S.dirty=false; S.exported=true; $("rerr").textContent=""; toast("Results exported");
+  $("keyLabel").classList.toggle("hidden",!!S.key || !!DATA.no_compare);
+}
+
+function begin(){
+  const c=$("coder").value.trim(); if(!c){$("startErr").textContent="Enter your initials first.";return}
+  S.coder=c; $("start").classList.add("hidden"); $("app").classList.remove("hidden"); S.t0=Date.now(); render();
+}
+
+$("startInfo").textContent=`${DATA.title} · ${DATA.items.length} responses`;
+if(DATA.no_compare) $("step3end").textContent="At the end, export your codes (CSV). Machine codes are not shown anywhere in this tool.";
+$("begin").onclick=begin;
+$("coder").addEventListener("keydown",e=>{if(e.key==="Enter") begin()});
+$("loadFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{try{const p=JSON.parse(r.result);
+    if(p.set_id!==DATA.set_id){$("startErr").textContent="That progress file belongs to a different set of responses.";return}
+    S.ans=p.ans||{}; S.milestones=p.milestones||{}; S.i=Math.min(p.i||0,DATA.items.length-1); $("coder").value=p.coder||""; begin();
+  }catch(err){$("startErr").textContent="Couldn't read that file. Choose the .json file saved from this tool."}};
+  r.readAsText(f);
+};
+$("keyFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{try{const rows=parseCSV(r.result), key={};
+    rows.forEach(x=>{if(x.item_id) key[x.item_id]=x.final_codes||x.codes||""});
+    const miss=DATA.items.filter(it=>!(it.item_id in key));
+    if(miss.length){$("rerr").textContent=`That key doesn't cover ${miss.length} of these responses. Check you loaded the right file.`;return}
+    S.key=key; S.locked=true; $("keyLabel").classList.add("hidden"); showComparison();
+  }catch(err){$("rerr").textContent="Couldn't read that key file."}};
+  r.readAsText(f);
+};
+$("picker").addEventListener("mousedown",e=>{if(e.target.closest("[data-c]")) e.preventDefault()});
+$("picker").addEventListener("click",e=>{const c=e.target.closest("[data-c]"); if(c) choose(c.dataset.c)});
+$("picker").addEventListener("mouseover",e=>{const c=e.target.closest("[data-c]"); if(c && S.hover!==c.dataset.c){S.hover=c.dataset.c; renderDet()}});
+$("resp").addEventListener("click",e=>{
+  const m=e.target.closest("mark"); if(!m || S.locked || !window.getSelection().isCollapsed) return;
+  const drop=new Set(m.dataset.sp.split(",").map(Number)), a=ans(cur().item_id);
+  a.spans=a.spans.filter((_,j)=>!drop.has(j)); S.dirty=true; render(); toast("Highlight removed");
+});
+$("dots").addEventListener("click",e=>{const d=e.target.closest("[data-k]"); if(d){ans(cur().item_id).notes=$("notes").value; jump(+d.dataset.k)}});
+$("flag").onclick=()=>{const a=ans(cur().item_id); a.flag=!a.flag; S.dirty=true; render()};
+$("notes").oninput=()=>{ans(cur().item_id).notes=$("notes").value; S.dirty=true; $("err").textContent=""};
+$("next").onclick=()=>go(1); $("prev").onclick=()=>go(-1);
+$("reviewBtn").onclick=()=>{ans(cur().item_id).notes=$("notes").value; showReview()};
+$("backBtn").onclick=hideReview;
+$("rtable").addEventListener("click",e=>{const r=e.target.closest("[data-k]"); if(r && !S.locked){S.i=+r.dataset.k; hideReview()}});
+$("saveBtn").onclick=saveProgress; $("exportBtn").onclick=exportCSV;
+document.addEventListener("keydown",e=>{
+  if($("app").classList.contains("hidden")||!$("review").classList.contains("hidden")) return;
+  if(e.target.tagName==="INPUT"){ if(e.key==="Enter"){e.preventDefault();go(1)} return }
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key==="Enter"){e.preventDefault();go(1)}
+  else if(e.key==="ArrowLeft"){go(-1)}
+  else if(e.key==="F" && e.shiftKey){$("flag").click()}
+  else { const k=KEYS.indexOf(e.key.toLowerCase()), C=cb(cur().item); if(k>=0 && C.codes[k]){e.preventDefault(); choose(C.codes[k].id)} }
+});
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) tick(); else S.t0=Date.now(); });
+window.addEventListener("beforeunload",e=>{ if(S.dirty){e.preventDefault(); e.returnValue="";} });
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disagreement review</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5d6675;--line:#dfe3ea;--soft:#eef1f6;
+  --hum:#1f5fbf;--humbg:#e7effb;--llm:#8a3fb8;--llmbg:#f3eafa;--ok:#1c7c4a;--okbg:#e4f4ea;--warn:#a15c00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e6e9ef;--muted:#9aa3b2;--line:#323844;--soft:#262b34;
+  --hum:#8fb5f0;--humbg:#1d2a40;--llm:#cfa2ec;--llmbg:#2e2238;--ok:#7fd3a3;--okbg:#1b3326;--warn:#f0b35a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1050px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:6px 0}
+.meta{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.top{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.dots{display:flex;flex-wrap:wrap;gap:3px;flex:1}
+.dot{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.dot.done{background:var(--ok);border-color:var(--ok)}.dot.cur{outline:2px solid var(--ink)}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.q{font-size:13px;color:var(--muted);margin:0 0 6px}
+.resp{font-size:18px;line-height:1.55;background:var(--soft);border-radius:8px;padding:12px 14px;white-space:pre-wrap}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:720px){.sets{grid-template-columns:1fr}}
+.set{border-radius:10px;padding:10px 12px;border:2px solid}
+.set.h{border-color:var(--hum);background:var(--humbg)}.set.l{border-color:var(--llm);background:var(--llmbg)}
+.set h3{margin:0 0 6px;font-size:14px}
+.set.h h3{color:var(--hum)}.set.l h3{color:var(--llm)}
+.code{margin:4px 0;font-size:14px}.code b{font-family:ui-monospace,Menlo,monospace}
+.code.only{font-weight:650}
+.code .tag{font-size:11px;padding:0 6px;border-radius:999px;border:1px solid currentColor;margin-left:6px;opacity:.8}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:12px 0 0;padding:8px 12px}
+legend{font-weight:650;font-size:14px;padding:0 4px}
+label.opt{display:block;padding:4px 2px;cursor:pointer}
+label.opt input{margin-right:8px}
+input[type=text]{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:13px}
+.def{font-size:13px;border-top:1px solid var(--line);padding:6px 0}
+.def b{font-family:ui-monospace,Menlo,monospace}
+.err{color:var(--warn);font-size:13px;min-height:18px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px;text-align:left;vertical-align:top}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="start" class="card">
+    <h1>Disagreement review</h1>
+    <p id="startInfo" class="meta"></p>
+    <p>Each card shows one response where <b style="color:var(--hum)">your blind codes</b> and the <b style="color:var(--llm)">final LLM codes</b> differ. Codes in <b>bold</b> appear in only one set.</p>
+    <p>For each response, record (1) which set fits the codebook better and (2) the main reason the sets differ. Neither code set is changed. Judge against the codebook text, not against what you remember intending.</p>
+    <div class="row"><button class="primary" id="begin">Start review</button>
+      <label class="meta" style="cursor:pointer;text-decoration:underline"><input type="file" id="loadFile" accept=".json" class="hidden">Resume from a saved progress file</label></div>
+    <div class="err" id="startErr"></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="top">
+      <b id="pos"></b><div class="dots" id="dots"></div>
+      <button id="saveBtn">Save progress</button><button id="exportBtn" class="primary">Export decisions (CSV)</button>
+    </div>
+    <div class="card" id="cardBox"></div>
+    <div class="row"><button id="prev">← Back</button><button id="next" class="primary">Next →</button><span class="err" id="err"></span></div>
+  </div>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const VERDICTS=[["human","My (human) set fits the codebook better"],["llm","The LLM set fits the codebook better"],["both","Both sets are acceptable"],["neither","Neither set fits"]];
+const REASONS=[["ambiguous","(a) The response itself is ambiguous"],["codebook_gap","(b) The codebook does not settle this case (conceptualization)"],["misapplication","(c) One set misapplies a rule the codebook does settle (operationalization)"]];
+const S={i:0, dec:{}, dirty:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cb=item=>DATA.codebooks[item];
+const code=(item,id)=>cb(item).codes.find(c=>c.id===id)||{id,name:"(unknown code)"};
+const dec=id=>(S.dec[id] ||= {verdict:"",reason:"",notes:"",reviewed_at:""});
+
+function setHtml(it,mine,other,cls,title){
+  return `<div class="set ${cls}"><h3>${title}</h3>${mine.map(id=>{const c=code(it.item,id), only=!other.includes(id);
+    return `<div class="code ${only?"only":""}"><b>${esc(id)}</b> ${esc(c.name)}${c.tier?` <span class="tag">${esc(c.tier)}</span>`:""}${only?' <span class="tag">only here</span>':""}</div>`}).join("")}</div>`;
+}
+function render(){
+  const it=DATA.items[S.i], d=dec(it.item_id);
+  $("pos").textContent=`${S.i+1} / ${DATA.items.length}`;
+  $("dots").innerHTML=DATA.items.map((x,k)=>`<span class="dot ${S.dec[x.item_id]?.reviewed_at?"done":""} ${k===S.i?"cur":""}" data-k="${k}" title="${x.item_id}"></span>`).join("");
+  const involved=[...new Set([...it.human_codes,...it.llm_codes])];
+  $("cardBox").innerHTML=`
+    <p class="q"><b>${esc(it.item_id)}</b> · ${esc(it.timepoint)} · ${esc(cb(it.item).question_text)}</p>
+    <div class="resp">${esc(it.text)}</div>
+    <div class="sets">${setHtml(it,it.human_codes,it.llm_codes,"h","Your blind codes")}${setHtml(it,it.llm_codes,it.human_codes,"l","Final LLM codes")}</div>
+    ${it.human_notes?`<p class="note">Your coding note: ${esc(it.human_notes)}</p>`:""}
+    <details open><summary>Codebook entries for the codes involved</summary>${involved.map(id=>{const c=code(it.item,id);
+      return `<div class="def"><b>${esc(id)}</b> <b style="font-family:inherit">${esc(c.name)}</b> (${esc(c.category||"")})<br>${esc(c.description||"")}${c.do_not_apply_when?`<br><i>Do not apply when:</i> ${esc(c.do_not_apply_when)}`:""}${c.distinguish_from?`<br><i>Distinguish from:</i> ${esc(c.distinguish_from)}`:""}</div>`}).join("")}</details>
+    <details><summary>Full codebook and rules for this item</summary>${(cb(it.item).extra_rules||[]).map(r=>`<div class="def">${esc(r)}</div>`).join("")}${cb(it.item).codes.map(c=>`<div class="def"><b>${esc(c.id)}</b> ${esc(c.name)}: ${esc(c.description||"")}</div>`).join("")}</details>
+    <fieldset><legend>1 · Which set fits the codebook better?</legend>${VERDICTS.map(([v,l])=>`<label class="opt"><input type="radio" name="verdict" value="${v}" ${d.verdict===v?"checked":""}>${l}</label>`).join("")}</fieldset>
+    <fieldset><legend>2 · Main reason the sets differ</legend>${REASONS.map(([v,l])=>`<label class="opt"><input type="radio" name="reason" value="${v}" ${d.reason===v?"checked":""}>${l}</label>`).join("")}</fieldset>
+    <fieldset><legend>Notes (optional)</legend><input type="text" id="notes" value="${esc(d.notes)}" placeholder="e.g. which rule applies, or what the right codes would be"></fieldset>`;
+  $("prev").disabled=S.i===0;
+  $("next").textContent=S.i===DATA.items.length-1?"Finish ✓":"Next →";
+  $("err").textContent="";
+}
+function capture(){
+  const it=DATA.items[S.i], d=dec(it.item_id);
+  const v=document.querySelector('input[name=verdict]:checked'), r=document.querySelector('input[name=reason]:checked');
+  d.verdict=v?v.value:""; d.reason=r?r.value:""; d.notes=$("notes").value;
+  if(d.verdict&&d.reason&&!d.reviewed_at) d.reviewed_at=new Date().toISOString();
+  S.dirty=true; return d;
+}
+function go(delta){
+  const d=capture();
+  if(delta>0 && (!d.verdict||!d.reason)){$("err").textContent="Choose a verdict and a reason first.";return}
+  if(delta>0 && S.i===DATA.items.length-1){exportCSV();return}
+  S.i=Math.max(0,Math.min(DATA.items.length-1,S.i+delta)); render(); window.scrollTo(0,0);
+}
+function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const stamp=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
+function save(){capture();download(`review_progress_${DATA.set_id}_${stamp()}.json`,JSON.stringify({set_id:DATA.set_id,i:S.i,dec:S.dec,saved_at:new Date().toISOString()},null,1),"application/json");S.dirty=false}
+function exportCSV(){
+  capture();
+  const miss=DATA.items.filter(it=>!S.dec[it.item_id]?.reviewed_at);
+  if(miss.length){$("err").textContent=`${miss.length} not reviewed yet: ${miss.map(m=>m.item_id).join(", ")}`;return}
+  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const lines=[["set_id","item_id","item","timepoint","human_codes","llm_codes","verdict","reason","notes","reviewed_at"].join(",")];
+  DATA.items.forEach(it=>{const d=S.dec[it.item_id];lines.push([DATA.set_id,it.item_id,it.item,it.timepoint,it.human_codes.join(";"),it.llm_codes.join(";"),d.verdict,d.reason,d.notes,d.reviewed_at].map(q).join(","))});
+  download(`review_decisions_${DATA.set_id}_${stamp()}.csv`,lines.join("\n"),"text/csv");S.dirty=false;$("err").textContent="Exported.";
+}
+$("startInfo").textContent=`${DATA.title} · ${DATA.items.length} responses with differing code sets`;
+$("begin").onclick=()=>{$("start").classList.add("hidden");$("app").classList.remove("hidden");render()};
+$("loadFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);
+  if(p.set_id!==DATA.set_id){$("startErr").textContent="That progress file belongs to a different review set.";return}
+  S.dec=p.dec||{};S.i=Math.min(p.i||0,DATA.items.length-1);$("begin").click()}catch(err){$("startErr").textContent="Couldn't read that file."}};r.readAsText(f)};
+$("next").onclick=()=>go(1);$("prev").onclick=()=>go(-1);
+$("saveBtn").onclick=save;$("exportBtn").onclick=exportCSV;
+$("dots").addEventListener("click",e=>{const d=e.target.closest("[data-k]");if(d){capture();S.i=+d.dataset.k;render()}});
+window.addEventListener("beforeunload",e=>{if(S.dirty){e.preventDefault();e.returnValue=""}});
+</script>
+</body>
+</html>

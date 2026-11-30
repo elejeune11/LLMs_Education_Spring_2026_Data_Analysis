@@ -32,6 +32,7 @@ Study materials are covered by IRB Protocol #8256X (exempt, approved December 17
 - [Reproduce the qualitative coding](#reproduce-the-qualitative-coding)
 - [Reproduce the qualitative plots](#reproduce-the-qualitative-plots)
 - [Reproduce the reliability tables](#reproduce-the-reliability-tables)
+- [Human validation of the coding](#human-validation-of-the-coding)
 - [Figure map](#figure-map)
 - [Files not tracked in this repository](#files-not-tracked-in-this-repository)
 - [Citation and contact](#citation-and-contact)
@@ -352,6 +353,17 @@ Writes `reliability_summary.csv` and `reliability_by_code.csv`, the two LaTeX ta
 that appear in Appendix E, and a drafted methods paragraph with all numbers filled in.
 The `--min_prev` flag (default 0.05) sets the prevalence floor below which Fleiss'
 kappa is suppressed as unstable.
+
+---
+
+## Human validation of the coding
+
+The `human_validation/` folder holds the prespecified check of the LLM coding
+against blind human coding of a stratified sample of 50 responses (manuscript
+Appendix H): the frozen plan and file hashes, the sampling script, the offline
+coding and disagreement-review pages, the coded data, and the analysis that
+produces the Appendix H tables. See [`human_validation/README.md`](human_validation/README.md)
+for the step-by-step workflow.
 
 ---
 
