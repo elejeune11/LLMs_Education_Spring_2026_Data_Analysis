@@ -11,8 +11,8 @@ What it does
        in FREEZE.json, together with the date and the current git commit.
     4. Prints the rows for the "Files fixed at the freeze" table in Appendix H.
 
-Then: commit FREEZE.json and the plan copy (the commit is the public timestamp) and
-email the frozen plan to all coauthors. Only after that, run draw_sample.py.
+Then: commit and push FREEZE.json and the plan copy (the commit is the public
+timestamp). Only after that, run draw_sample.py.
 """
 import argparse
 import datetime

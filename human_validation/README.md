@@ -26,7 +26,7 @@ Each step leaves a file in the repository, so the git history shows the order in
 | Step | Who | Command / action | Output (committed) |
 |---|---|---|---|
 | 0. Pilot (done Oct 28, 2026) | coder | `pilot/draw_pilot.py`, coded 3 of 8 pilot responses | `pilot/` |
-| 1. Freeze the plan | coder | `python human_validation/freeze.py --plan <path to Appendix H .tex>`; email the frozen plan to coauthors | `FREEZE.json`, `plan/human_validation_plan_FROZEN.tex` |
+| 1. Freeze the plan | coder | `python human_validation/freeze.py --plan <path to Appendix H .tex>`; commit and push (the commit is the timestamp) | `FREEZE.json`, `plan/human_validation_plan_FROZEN.tex` |
 | 2. Draw the sample | script | `python human_validation/draw_sample.py` | `sample/sample_items.csv`, `sample/KEY_DO_NOT_OPEN/sample_key.csv` |
 | 3. Build the coding tool | script | `python human_validation/build_coding_tool.py human_validation/sample/sample_items.csv human_validation/coding/coding_tool.html --set-id hv2026 --title "Human validation sample" --no-compare` | `coding/coding_tool.html` |
 | 4. **Code blind** | coder | open `coding/coding_tool.html` in a browser, code all 50, export the CSV into `coding/` | `coding/human_codes_hv2026_<initials>_<time>.csv` |
