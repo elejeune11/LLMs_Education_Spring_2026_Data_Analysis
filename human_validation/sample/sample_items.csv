@@ -1,0 +1,51 @@
+item_id,item,text
+V01,verify_correctness,I usually don't.
+V02,verify_correctness,Visually check to see if any mistakes were made or if there are any parts of the response that aren't clear. If something feels off I double check the answer online.
+V03,verify_correctness,I check my own work with the AI work.
+V04,verify_correctness,Try to
+V05,verify_correctness,I do not use AI.
+V06,verify_correctness,I cross-check with friends or an answer key.
+V07,verify_correctness,"I usually followed the steps that AI generated manually, and if I found anything that is wrong in terms of calculation, logic, and different methods from what I learned in class, then I don't take them as my answer. Plus, if I was not sure if the AI generated answers were correct or not, I went to office hours and checked with TAs."
+V08,verify_correctness,I didn't use AI
+V09,verify_correctness,"Yes, I look to see if the variables used were consistent with the question as well as the thought process."
+V10,verify_correctness,I usually check by hand and then see if there are any discrepancies and then have the AI check through and redo its work based on what it interpreted or misinterpreted
+V11,verify_correctness,I use multiple AI websites
+V12,verify_correctness,"Very much logic it out, and seeing if the AI response aligns with what I've learned in class or in the textbook."
+V13,verify_correctness,"I always check if AI's response is correct because it may grab different answers from various sources and try to give you an answer based on those things, but it can use the wrong method to solve a problem which ends up giving you the wrong answer."
+V14,verify_correctness,"I look at a sample example from lecture, my lecture notes, textbook, and also intuition."
+V15,verify_correctness,Sometimes I'll check against textbook solutions that I find online or on YouTube.
+V16,verify_correctness,"I slow down and go through every single step on my own to verify the AI-generated response against my own knowledge. If there are any discrepancies, I tell AI and ask it to confirm or push back."
+V17,verify_correctness,compare my answers with my friend who might or might not also have used ai. or look for similar problem on internet to see if the approach similar. ai is last solution for this class tho
+V18,verify_correctness,"If I use AI tools to do a quick check of my personal understanding of core concepts in answering a problem, I make sure to cross-reference with the sources that the tools cite."
+V19,verify_correctness,I read through the solution and check if signs and interpretations of given information are accurate and calculate numbers used myself because of intermediate rounding
+V20,verify_correctness,Look back through it's work to make sure it at least makes sense. Sometimes try other AI programs to check.
+W01,workflow_steps,I usually try to complete a problem before I use any AI tools. I often use them to verify my answers and check my process. The only other time I use them is to give me an idea of where to start (not outright give the answer) if I am stuck (i.e Gemini has a Learn feature that attempts to act as a learning tool and doesn't provide answers right away)
+W02,workflow_steps,I learn how to apply formulas and what patterns show up when solving problems. I usually ask the ai then read through the answer they try to solve it by myself then cross check my answer with the ai process and if im confused at any point i ask about it.
+W03,workflow_steps,I give it the problem and ask it to explain the conecepts then if I am still struggling ask it to solve it but walk me through so i can see it all.
+W04,workflow_steps,"AI just can't really solve it, to try and make it give me a correct answer I would be better off doing it myself as I have to tell it every step and explain everything in detail, which I believe I could do quicker"
+W05,workflow_steps,"I rarely do, but when I do, it is normally just to check the work that I have already done. So I just uploaded my completed work and asked for verification."
+W06,workflow_steps,"I usually attempt the problem on my own at first, and then if I get stuck for an extended period of time, I use the AI to give me a hint on the problem, and then I try again. If I am really stuck, I'll use the AI to give me steps/the solution, and then I'll try a similar problem."
+W07,workflow_steps,"I will attempt to solve the problem first on my own before putting it into AI to double check my steps and answer. If we disagree, I will ask it to break down the problem for me and tell me where I messed up."
+W08,workflow_steps,I haven't yet.
+I01,impact_describe,I would describe the impact of AI tools as positive because it helped me to understand the course better and some of the specific topics I had a hard time with.
+I02,impact_describe,"Overall neutral, negative when it just gave the answer when needed as well as positive when it taught things from a different perspective than was taught in class."
+I03,impact_describe,pretty helpful.
+I04,impact_describe,"Positive, but easily negative if I am to depend too heavily on them."
+I05,impact_describe,I think AI tools positively impact learning in engineering mechanics.
+I06,impact_describe,"While it can be useful for explaining and helping to refresh concepts, correct answers are not guaranteed and it can even feel like a hassle. I'd much rather try to solve the problem on my own and I think AI tools negatively impact my learning experience."
+I07,impact_describe,I have not yet used AI in this course
+I08,impact_describe,neutral
+D01,demo_feedback,I liked the demonstrations that were rooted in helping with projects rather than solving problems. Utilizing AI for problem solving help tends to be net unhelpful but for projects it's super helpful.
+D02,demo_feedback,I liked the Demo 7
+D03,demo_feedback,"I wish the AI demonstrations were almost like examples of how to study, rather than just demonstrations"
+D04,demo_feedback,I did not really think that they were the best use of my time since I already knew how to use AI and talking about ethical ways to use AI didn't influence me at all
+D05,demo_feedback,Know more about Ai
+D06,demo_feedback,I like how you showed ways of using Gemini or other ai tools in our project like what was an example of something that is acceptable of using ai
+D07,demo_feedback,Understanding the basic functions and how to manipulate AI to better help as a study tool. Some of the coding aspects I did not understand as much just because I do not have a great coding background
+U01,use_change,Nothing really
+U02,use_change,I used AI to help me understand the concepts I was learning in class and what I needed to know and do to answer a question.  I never trusted AI's answers to hw problems since it doesn't always give you the right answer.
+U03,use_change,I really only use it for course work I procrastinated and can't finish
+U04,use_change,Not much.
+U05,use_change,"I think I simply need to use it more. At some points, the course simply required a lot of repetitive calculations, but now the concepts are quite a bit more challenging."
+U06,use_change,i bought pro plan
+U07,use_change,Have not changed how I have used AI.
