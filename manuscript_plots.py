@@ -159,6 +159,14 @@ def fig_verify_correctness_qual():
         title="How students check AI-generated responses — coded, pre vs. post",
         out_path=out("txt_ai_verify_correctness_pre_post.pdf"),
         search_dir=QUAL_DIR,
+        # Revision (Reviewer 2, MI2): A2 (tracing the AI's steps) is not independent
+        # verification, so the category is shown as "Self-Checking", with the
+        # independent-reconstruction codes (A1, A5) listed first, then AI-guided
+        # checking (A2), then other self-checks (A3, A4). Codebook files unchanged.
+        category_labels={"Independent Verification": "Self-Checking"},
+        code_order_override=["Re-Solves to Verify AI", "Solves First, Uses AI as Checker",
+                             "Traces AI's Steps", "Plausibility / Sanity Check",
+                             "Verifies Diagram / Problem Setup"],
     )
 
 

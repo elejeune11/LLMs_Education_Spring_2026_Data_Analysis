@@ -34,6 +34,8 @@ def plot_qualitative_pre_post(
     out_path: str | None = None,
     search_dir: str = ".",
     fig_width: float = FIGURE["width"],
+    category_labels: dict | None = None,
+    code_order_override: list | None = None,
 ) -> plt.Figure:
     """
     Parameters
@@ -44,6 +46,10 @@ def plot_qualitative_pre_post(
     out_path   : save path (optional)
     search_dir : where to find the codebook/coded CSVs
     fig_width  : figure width in inches
+    category_labels     : optional {codebook category: display label}; changes only
+                          the printed group header, not the data or colours
+    code_order_override : optional list of code names (as shown on the axis) giving the display order
+                          within categories (codes not listed keep codebook order)
     """
     apply_style()
 
@@ -63,6 +69,10 @@ def plot_qualitative_pre_post(
     used = [(cat, code) for cat, code in code_order
             if pre_counts.get((cat, code), 0) > 0
             or post_counts.get((cat, code), 0) > 0]
+    if code_order_override:
+        rank = {c: i for i, c in enumerate(code_order_override)}
+        used = sorted(used, key=lambda cc: (categories.index(cc[0]),
+                                            rank.get(cc[1], len(rank) + code_order.index(cc))))
 
     # Layout: two bars (pre/post) per code, grouped by category, first
     # category on top (built bottom-up)
@@ -109,7 +119,8 @@ def plot_qualitative_pre_post(
     ax.set_ylim(-0.8, max(p[0] for p in positions) + 1.2)
 
     for cat, y_top in group_tops.items():
-        ax.text(-0.5, y_top + 0.75, cat.upper(), ha="left", va="center",
+        label = (category_labels or {}).get(cat, cat)
+        ax.text(-0.5, y_top + 0.75, label.upper(), ha="left", va="center",
                 fontsize=FONT_SIZES["tick"] - 1, fontweight="bold",
                 color=cat_colors.get(cat, "#333333"),
                 transform=ax.get_yaxis_transform(), clip_on=False)
