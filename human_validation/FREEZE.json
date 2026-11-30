@@ -1,0 +1,17 @@
+{
+  "frozen_on": "2026-11-30",
+  "git_head_at_freeze": "331c206bbe24abae666bb7339239a78d7a92d548",
+  "seed": 20261110,
+  "sha256": {
+    "codebooks.json": "cd41d9f56aa29448af978f3936333ebe2ddef749ba85e7bb48f8a7cdb75a4ccf",
+    "results/final_codes.csv": "c3ebd29061cf3a27dc93fc2a95bf5f7043d8f80aa031302f0d225689e34dc2c7",
+    "human_validation/draw_sample.py": "c62fe095e1c52b1bee3d8ac48534c79c28f62725b5e7ac8aee48d449dad37796",
+    "human_validation/build_coding_tool.py": "d5bcaf553ec774793f2cff71cfb893f7279a22ce1fd0de52bcdfc3e95c07b908",
+    "human_validation/coding_tool_template.html": "4ab8e33567bb4ac2f99a2c359760431b945054a66ee54f78aa40bcff793152a0",
+    "human_validation/make_review_tool.py": "4d41058225fdd390ca103adb7d81255a3ab883f947223a9a9373c7227875c56d",
+    "human_validation/review_tool_template.html": "015dbb39e5d537ad1a54b292cf2514790e0475696cb75e9063a18bf1c67ba54a",
+    "human_validation/analyze_validation.py": "ab0d9dc2ef0405336d86272ba6e7110d793b14dd6864b3240901bd977a60cb26",
+    "human_validation/conclusions.json": "cc9e0135e9d2fdb7eaef7a33d00da21768e1a96000e7c932aa5f3e4b2190eb38",
+    "human_validation/plan/human_validation_plan_FROZEN.tex": "51eee660a0a140e9192941cbd8f18f304cd7e13bce014bd997c8dbd2f6f9ae4e"
+  }
+}

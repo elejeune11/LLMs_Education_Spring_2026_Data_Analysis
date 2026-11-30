@@ -1,0 +1,127 @@
+% Human validation plan (new appendix in the revision).
+% Responds to Editor point 3, Reviewer 2 Major issue 2, and Deep Review W1 / comment 30,
+% so the whole appendix is set in the "both" (purple) color.
+% Single-coder version (Nov 30, 2026). The earlier two-coder + judge version is saved in
+% old_drafts/human_validation_plan_3coder_Oct29.tex.
+% Before the freeze: fill in the freeze date and the remaining file hashes.
+% After the analysis: add a "Results" subsection and fill the deviations table.
+% Never list QualIDs of individual respondents in this appendix.
+{\color{bothedits}
+\section{Human Validation of the LLM Coding: Prespecified Plan}
+\label{apx:human_validation}
+
+This appendix specifies the human validation of the machine coding described in Appendix~\ref{apx:llm_coding}. The plan was fixed before any sample response was drawn or coded, and it is reproduced here as frozen; any change made after the freeze is recorded in Table~\ref{tab:hv_deviations}.
+
+\subsection{Purpose and scope}
+The aim is to determine whether a human coder, blind to the machine labels, agrees with the final adjudicated LLM coding of the five free-text items (Items 19--23); where and why the two disagree; and whether human review changes any of the principal descriptive conclusions reported in Section~\ref{sec:res}. Following recent work showing that agreement between human and LLM coders does not by itself establish which coding is better \citep{liu2026agreement}, and that aggregate reliability figures can conceal category-specific weaknesses \citep{marston2026humanitarian}, the validation reports disagreements code by code and records a judgment on each one rather than treating either source as ground truth.
+
+The validation is designed to detect large or systematic coding errors and to test the principal conclusions; it is not designed to estimate per-code accuracy precisely. Its results describe this dataset, these codebooks, and these model versions only, and we make no claim that the pipeline transfers to other courses, institutions, or instruments.
+
+\subsection{Coder}
+Because of limited personnel and funding, all human coding was carried out by a single coder, the senior author, who also developed the codebooks. A single-coder check was judged proportionate given recent evidence that current frontier LLMs code open-ended text at levels comparable to experienced human coders when given structured codebooks \citep{marston2026humanitarian,bergmann2026survey}, and that blind expert review can prefer LLM and human codings at similar rates even where their agreement is modest \citep{liu2026agreement}. Validating LLM coding against a held-out sample coded by the study's own researchers has also been used in recent work \citep{choudhuri2026tact}. A single coder who authored the codebooks provides a specific test: whether the LLMs applied the codebooks as their author intended. It does not test whether independent coders would read the codebooks the same way, and we report it with that limitation. In keeping with recommendations for reporting human annotation \citep{kunilovskaya2026annotates}, we report the coder's role, relevant expertise, and time spent. The coder had read the full response corpus while developing the codebooks and last reviewed the machine-coded output in July 2026, more than four months before the validation coding; machine codes were not consulted at any point during the validation coding.
+
+\subsection{What is fixed before coding}
+The codebooks are not edited and the LLM pipeline is not rerun; the labels under test are the final adjudicated codes in the deposited results file. The sample, its size, the analysis, and the decision rules below are not changed in response to any coding result. The files under test are identified by their SHA-256 hashes (Table~\ref{tab:hv_files}).
+
+\begin{table}[h!]
+\centering
+\small\color{bothedits}
+\caption{Files fixed at the freeze, identified by the first 16 characters of their SHA-256 hashes. Full hashes of these files and of the review and analysis scripts are recorded in \texttt{human\_validation/FREEZE.json} in the project repository.}
+\label{tab:hv_files}
+\begin{tabular}{ll}
+\toprule
+File & SHA-256 (prefix) \\
+\midrule
+\texttt{codebooks.json} & \texttt{cd41d9f56aa29448} \\
+\texttt{results/final\_codes.csv} & \texttt{c3ebd29061cf3a27} \\
+\texttt{human\_validation/draw\_sample.py} & [recorded at freeze] \\
+\texttt{human\_validation/coding\_tool\_template.html} & [recorded at freeze] \\
+\texttt{human\_validation/plan/human\_validation\_plan\_FROZEN.tex} & [recorded at freeze] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pilot}
+Before the freeze, a pilot tested the coding tool and instructions on 8 randomly drawn responses to Item 23, 3 of which were coded; all 8 are excluded from the validation sample. The pilot could change the tool and instructions, but not the scope of the validation or the analysis.
+
+\subsection{Sampling}
+The sampling frame comprises all coded responses to the eight item--timepoint combinations, excluding (i) blank responses, (ii) responses quoted as examples in the codebooks, since a coder would recognize the intended code, (iii) pilot responses, and (iv) 7 responses whose machine codes were displayed in a test preview of the review page while the tools were being built (listed in the project repository). Exclusion (ii) removes 194 of the 756 responses (26\%), so the results apply to responses that were not used as codebook examples. Table~\ref{tab:hv_allocation} gives the frame sizes and the allocation of the 50 sampled responses (6.6\% of the 756 coded response--question pairs).
+
+\begin{table}[h!]
+\centering
+\small\color{bothedits}
+\caption{Sampling frame and allocation. Frame sizes are after exclusions (i)--(iv), given as unanimous / adjudicated responses (the two values of the \texttt{source} field in the deposited results). Within each timepoint, the random draw is stratified by \texttt{source} as shown.}
+\label{tab:hv_allocation}
+\begin{tabular}{>{\raggedright\arraybackslash\color{bothedits}}p{0.2\textwidth}>{\raggedright\arraybackslash\color{bothedits}}p{0.2\textwidth}>{\centering\arraybackslash\color{bothedits}}p{0.1\textwidth}>{\raggedright\arraybackslash\color{bothedits}}p{0.36\textwidth}}
+\toprule
+Item & Frame (pre; post) & Sampled & Per timepoint \\
+\midrule
+Verification (21) & 38/43; 45/40 & 10 + 10 & 4 unanimous, 4 adjudicated, 2 rare-code \\
+Workflow (20) & 37/44; 20/45 & 4 + 4 & 2 unanimous, 2 adjudicated \\
+Impact (22) & 55/27; 52/27 & 4 + 4 & 2 unanimous, 2 adjudicated \\
+Demo feedback (19) & post only: 13/7 & 7 & 4 unanimous, 3 adjudicated \\
+Change in AI use (23) & post only: 45/9 & 7 & 4 unanimous, 3 adjudicated \\
+\midrule
+Total & & 50 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sample covers all five items, both timepoints, and both unanimous and adjudicated responses. Verification receives the largest allocation because the reported changes in verification behavior, and the distinction between independent reconstruction and AI-guided checking, rest on that codebook; the other four items are spot-checks. Adjudicated responses are oversampled relative to the frame, so results are reported separately for unanimous and adjudicated responses rather than combined into a single overall accuracy figure.
+
+\emph{Rare-code draws.} A verification code is rare at a timepoint if it appears in the final codes of 5 or fewer frame responses at that timepoint. After the random draw, 2 further responses per timepoint are drawn at random from frame responses containing at least one rare code. These 4 responses are reported individually as diagnostic cases and are excluded from the agreement counts, because agreement on rare codes is not evidence of validated accuracy.
+
+\emph{Mechanics.} A single script draws the sample with seed 20261110 after sorting each stratum by response identifier. It writes one file for the coder (response text with opaque identifiers only) and a separate key (identifiers, \texttt{source}, and final codes) that the coder does not open until coding is complete. If a drawn response must be excluded after the draw, it is replaced by the next draw from the same stratum with the same seed.
+
+\subsection{Procedure}
+\begin{enumerate}
+\item \emph{Blind coding.} The coder codes all 50 responses in an offline coding tool that shows only the response text, the survey question, and the codebook. Machine codes, respondent identifiers, the timepoint, and whether the response was unanimous or adjudicated are hidden. Responses are coded in item blocks (verification first), with pre and post responses mixed and order randomized within each block. The tool enforces the same validity rules applied to the LLM outputs (Appendix~\ref{apx:llm_coding}). The coder's export is committed to the project repository before the key is opened, and it is not edited afterwards; the script that builds the review page refuses to run until this commit exists.
+\item \emph{Disagreement review.} After unblinding, the coder reviews every response on which the human and LLM code sets differ, with both sets shown side by side. For each, the coder records which set better fits the codebook (human, LLM, both acceptable, or neither) and the main reason the sets differ: (a) the response itself is ambiguous \citep{nakamura2026observational}; (b) the codebook does not settle the case, a conceptualization problem; or (c) one set misapplies a rule the codebook does settle, an operationalization problem \citep{halterman2025protest}. This review is not blind, because the coder knows which set is their own. Neither code set is revised.
+\end{enumerate}
+
+\subsection{Analysis}
+Consistent with the descriptive approach of this study (Section~\ref{sec:a_quant}), agreement is reported as counts with their denominators rather than as intervals or test statistics. With 7--20 responses per item, the check can detect large or systematic discrepancies but cannot estimate agreement precisely. The analysis reports:
+\begin{enumerate}
+\item \emph{Agreement by item:} the number of responses with identical human and LLM code sets, and the mean Jaccard similarity of the two sets (defined in Appendix~\ref{apx:llm_coding}), for each item, separately for unanimous and adjudicated responses.
+\item \emph{Code-level confusion and prevalence:} for each code, the number of responses where the LLM applied it and the human coder did not, and the reverse, together with its count in the sample under each source. For Item 21, this is also reported for the categories used in the revised text: independent reconstruction (A1, A5), AI-guided checking (A2), other self-checks (A3, A4), external cross-reference (B1--B5), within-conversation strategies (C1a--C2), and limited or no verification (D1, D2).
+\item \emph{Disagreement review:} counts of which set was judged to fit better, and of the reasons for disagreement, by item.
+\item \emph{Diagnostic cases:} the rare-code responses, reported individually.
+\end{enumerate}
+
+\subsection{Effect on the principal conclusions}
+The conclusions tested are those reported for the coded free-text items in Section~\ref{sec:res}:
+\begin{itemize}
+\item \emph{C1, impact (Item 22):} Positive Impact codes rose from pre to post and Does Not Use AI fell; concept clarification was the most common stated benefit at both timepoints.
+\item \emph{C2, workflow (Item 20):} attempting the problem first was the most common process at both timepoints; AI-guided step-by-step use and requests for concept explanations rose; markers of deliberate use (setting prompt constraints, skepticism, awareness of diagram-interpretation limits) rose.
+\item \emph{C3, verification (Item 21):} independent verification was the most common strategy; re-solving rose while tracing the AI's steps fell; external cross-referencing grew; minimal or conditional verification rose.
+\item \emph{C4, change in AI use (Item 23):} no substantive change was the most common response; decreases slightly outnumbered increases.
+\item \emph{C5, demonstration feedback (Item 19):} feedback was divided on course utility, and the most common suggestion was to increase it.
+\end{itemize}
+
+For each conclusion, the codes involved are tabulated side by side under LLM and human coding, by timepoint. A conclusion is reported as \emph{affected} if, among responses with disagreement on its codes, either (a) the LLM set was judged not to fit the codebook (human set preferred, or neither acceptable) in more than half, or (b) at least three quarters of the disagreements fall at one timepoint \emph{and} correcting them would reduce or reverse the reported pre--post difference. These rules are applied only when at least 3 sampled responses involve disagreement on the conclusion's codes; otherwise the conclusion is reported as \emph{not testable at this sample size}, with the counts shown. All other conclusions are reported as \emph{not affected by human review}, with the caveat that the sample can detect only large or systematic errors. Affected conclusions are qualified in the main text; the full corpus is not recoded.
+
+\subsection{Limitations}
+A single coder who authored the codebooks cannot provide human--human agreement, and their reading of the codebooks may share assumptions with the codebook text that an independent coder would not. The disagreement review is not blind. The sample is small, and per-item results are indicative only. The validation therefore tests whether the LLM coding is consistent with the codebooks as their author intended and whether the principal conclusions survive human review; it does not establish how independent coders would code the same responses.
+
+\subsection{Reporting and data sharing}
+We report the sampling frame, exclusions, and allocation; the coder's role, expertise, and time; the blinding; the agreement counts; the confusion summary; the disagreement review; the result for each of C1--C5; and all deviations from this plan. The frozen plan, file hashes, sampling script, coding and review tools, human codes, review decisions, and analysis script are published in the \texttt{human\_validation/} folder of the project's GitHub repository, keyed by the same de-identified response identifiers as the existing coding outputs.
+
+% ---- Results subsection to be added here after the analysis ----
+
+\subsection{Freeze and deviations}
+The plan was frozen on November 30, 2026, after the pilot and before the sample was drawn, and circulated to all coauthors with the file hashes in Table~\ref{tab:hv_files}.
+
+\begin{table}[h!]
+\centering
+\small\color{bothedits}
+\caption{Deviations from the frozen plan.}
+\label{tab:hv_deviations}
+\begin{tabular}{>{\raggedright\arraybackslash\color{bothedits}}p{0.15\textwidth}>{\raggedright\arraybackslash\color{bothedits}}p{0.35\textwidth}>{\raggedright\arraybackslash\color{bothedits}}p{0.38\textwidth}}
+\toprule
+Date & Change & Reason \\
+\midrule
+--- & None to date. & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+}
