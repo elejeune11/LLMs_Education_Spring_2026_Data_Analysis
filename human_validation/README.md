@@ -12,7 +12,7 @@ This folder contains everything used to check the LLM coding of the free-text su
 |---|---|
 | **Labels under test** | `final_codes` in `../results/final_codes.csv` (final adjudicated LLM coding; not rerun, codebooks not edited) |
 | **Sample** | 50 responses: verification 20 (16 random + 4 rare-code), workflow 8, impact 8, demo feedback 7, change in AI use 7; stratified by item, timepoint and unanimous/adjudicated |
-| **Frame exclusions** | blank responses; responses quoted as codebook examples; pilot responses |
+| **Frame exclusions** | blank responses; responses quoted as codebook examples; pilot responses; 7 responses whose machine codes were shown in a test preview of the review page while the tools were built (`exposed_in_testing.csv`) |
 | **Seed** | 20261110 |
 | **Coder** | one coder (senior author, codebook author); blind to machine codes during coding |
 | **Disagreement review** | after unblinding; not blind; verdict (human / LLM / both / neither) and reason (ambiguous / codebook gap / misapplication) |
@@ -62,6 +62,7 @@ Run all commands from the repository root.
 | `make_review_tool.py`, `review_tool_template.html` | Builds the disagreement-review page; checks the blind export is committed first |
 | `analyze_validation.py` | Produces every result table in Appendix H |
 | `conclusions.json` | Codes behind each principal conclusion (C1–C5) and the Item 21 categories |
+| `exposed_in_testing.csv` | Responses whose machine codes were displayed during tool testing; excluded from the frame |
 | `pilot/` | Pilot draw (8 responses to Item 23, seed 20261028), used only to test the tool; excluded from the sample |
 | `sample/` | The drawn sample; `KEY_DO_NOT_OPEN/` holds the machine codes and provenance |
 | `coding/` | The coding page and the blind export |

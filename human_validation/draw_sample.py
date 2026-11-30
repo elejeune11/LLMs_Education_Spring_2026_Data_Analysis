@@ -13,7 +13,9 @@ What it does
      (ii)  responses quoted as examples in codebooks.json (the coder would see the
            intended code next to the response), and
      (iii) pilot responses (QualID + column pairs listed in pilot/pilot_key.csv and
-           pilot/pilot3_key.csv; pilot3 is the subset of the pilot coded on Oct 28, 2026).
+           pilot/pilot3_key.csv; pilot3 is the subset of the pilot coded on Oct 28, 2026), and
+     (iv)  responses whose machine codes were shown in a test preview of the
+           review page while the tools were being built (exposed_in_testing.csv).
 2. Draws the random sample within each item x timepoint x source stratum using
    the allocation in ALLOCATION below (Appendix H, Table "Sampling frame and
    allocation"). Each stratum is sorted by QualID before drawing, so the draw
@@ -60,6 +62,7 @@ BLOCK_ORDER = ["verify_correctness", "workflow_steps", "impact_describe", "demo_
 PREFIX = {"verify_correctness": "V", "workflow_steps": "W", "impact_describe": "I",
           "demo_feedback": "D", "use_change": "U"}
 PILOT_KEYS = [HERE / "pilot" / "pilot_key.csv", HERE / "pilot" / "pilot3_key.csv"]
+EXPOSED = HERE / "exposed_in_testing.csv"
 
 
 def norm(s):
@@ -81,6 +84,7 @@ def build_frame():
     codebooks = json.load(open(ROOT / "codebooks.json"))
     rows = list(csv.DictReader(open(ROOT / "results" / "final_codes.csv")))
     pilot = {(r["QualID"], r["column"]) for p in PILOT_KEYS if p.exists() for r in csv.DictReader(open(p))}
+    exposed = {(r["QualID"], r["column"]) for r in csv.DictReader(open(EXPOSED))} if EXPOSED.exists() else set()
     frame, excluded = {}, Counter()
     for (item, col) in ALLOCATION:
         ex = example_texts(codebooks, item)
@@ -94,6 +98,8 @@ def build_frame():
                 excluded[(col, "codebook example")] += 1
             elif (r["QualID"], r["column"]) in pilot:
                 excluded[(col, "pilot")] += 1
+            elif (r["QualID"], r["column"]) in exposed:
+                excluded[(col, "exposed in testing")] += 1
             else:
                 kept.append(r)
         frame[(item, col)] = kept
