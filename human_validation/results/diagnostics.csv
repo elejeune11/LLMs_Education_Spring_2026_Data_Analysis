@@ -1,0 +1,5 @@
+item_id,timepoint,rare_codes_present,human_codes,llm_codes,exact_match,verdict,reason
+V05,pre,E1,E1,E1,1,,
+V07,post,B2,A2;B2,A1;B2,0,both,ambiguous
+V10,post,C1b,A1;C1b,A1;C1b,1,,
+V18,pre,C2,A5;B5,C2,0,llm,misapplication

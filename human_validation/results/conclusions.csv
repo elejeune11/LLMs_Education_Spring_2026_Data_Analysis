@@ -1,0 +1,6 @@
+conclusion,label,n_sampled,n_disagreements_on_codes,n_llm_set_not_fit,pre,post,outcome,basis
+C1,Impact (Item 22),8,1,1,1,0,not testable at this sample size,1 disagreement(s) (< 3)
+C2,Workflow (Item 20),8,2,0,1,1,not testable at this sample size,2 disagreement(s) (< 3)
+C3,Verification (Item 21),16,4,1,3,1,not affected by human review,LLM set judged not to fit in 1/4; timepoint concentration 3/4
+C4,Change in AI use (Item 23),7,3,1,0,3,not affected by human review,LLM set judged not to fit in 1/3; timepoint concentration 3/3
+C5,Demonstration feedback (Item 19),7,2,0,0,2,not testable at this sample size,2 disagreement(s) (< 3)

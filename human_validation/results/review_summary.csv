@@ -1,0 +1,6 @@
+item,n_disagreements,verdict_human,verdict_llm,verdict_both,verdict_neither,reason_ambiguous,reason_codebook_gap,reason_misapplication
+Verification (21),5,0,4,0,1,0,1,4
+Workflow (20),4,0,4,0,0,0,0,4
+Impact (22),3,3,0,0,0,0,0,3
+Demo feedback (19),5,2,3,0,0,1,0,4
+Change in AI use (23),3,1,2,0,0,1,0,2

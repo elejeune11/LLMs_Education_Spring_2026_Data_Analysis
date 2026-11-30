@@ -1,0 +1,17 @@
+conclusion,claim,codes,direction,llm_pre,llm_post,human_pre,human_post,correction_effect_on_post_minus_pre,correction_reduces_or_reverses
+C1,Positive Impact codes rose pre to post,IM01,rise,2,2,1,2,1,no
+C1,Does Not Use AI fell pre to post,IM05,fall,1,0,1,0,0,no
+C1,Concept clarification was the most common stated benefit at both timepoints,IM07,static,1,2,1,2,,
+C2,Self-attempt-first was the most common process at both timepoints,WF01;WF02,static,3,1,3,1,,
+C2,AI-guided step-by-step use rose,WF03,rise,0,2,0,2,0,no
+C2,Concept explanation requests rose,WF09,rise,0,2,1,1,0,no
+C2,"Markers of deliberate use rose (prompt constraints, skepticism, diagram-interpretation awareness)",WF18;WF19;WF20,rise,0,1,0,1,0,no
+C3,Independent verification was the most common strategy,A1;A2;A3;A4;A5,static,7,2,7,1,,
+C3,Re-solving to check the AI rose,A1,rise,1,0,1,0,0,no
+C3,Tracing the AI's steps fell,A2,fall,5,2,4,1,-1,no
+C3,External cross-referencing grew,B1;B2;B3;B4;B5,rise,3,5,2,5,0,no
+C3,Minimal or conditional verification rose,D1,rise,0,0,0,0,0,no
+C4,No substantive change was the most common response,UC01,static,0,6,0,3,,
+C4,Decreases slightly outnumbered increases,UC03;UC02,static,0,0,0,1,,
+C5,Feedback was divided on course utility (liked vs lacked),DF01;DF06,static,0,2,0,3,,
+C5,The most common suggestion was to increase course utility,DF11,static,0,1,0,0,,

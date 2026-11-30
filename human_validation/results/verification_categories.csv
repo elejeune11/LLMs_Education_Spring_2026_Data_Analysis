@@ -1,0 +1,7 @@
+category,codes,n_responses,llm_only,human_only,both
+independent_reconstruction,A1;A5,16,0,0,2
+ai_guided_checking,A2,16,2,0,5
+other_self_checks,A3;A4,16,2,0,1
+external_cross_reference,B1;B2;B3;B4;B5,16,1,0,7
+within_conversation,C1a;C1b;C1c;C2,16,0,0,1
+limited_or_none,D1;D2,16,0,0,1
