@@ -410,8 +410,10 @@ fully derived from committed inputs.
 
 ## Citation and contact
 
-Cite the manuscript and the OpenBU deposit separately. The deposit DOI and the
-manuscript reference will be included once both are final.
+Cite the manuscript and the OpenBU deposit separately. The de-identified data are at
+https://hdl.handle.net/2144/53355. The version of this repository used for the
+first-round revision (release `v1.1-plos-revision`) is archived on Zenodo:
+https://doi.org/10.5281/zenodo.24732535. The manuscript reference will be added once final.
 
 The code in this repository is MIT licensed. The data is not: it is governed by the
 terms recorded with the OpenBU deposit, by IRB Protocol #8256X, and by FERPA. See
