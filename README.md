@@ -375,14 +375,15 @@ for the step-by-step workflow.
 | Figure 2 | `ai_attitude_pre_post.pdf` | `fig_ai_attitudes()` |
 | Figure 3 | `txt_ai_workflow_steps_pre_post.pdf` | `fig_workflow_steps_qual()` |
 | Figure 4 | `txt_ai_impact_describe_pre_post.pdf` | `fig_impact_describe_qual()` |
-| Figure 5 | `ai_use_freq_pre_post.pdf` + `txt_ai_use_change_post.pdf` | `fig_ai_frequency()`, `fig_use_change_qual()` |
-| Figure 6 | `txt_ai_verify_correctness_pre_post.pdf` | `fig_verify_correctness_qual()` |
-| Figure 7 | `understanding_eng_mech.pdf` | `fig_understanding()` |
-| Figure 8 | `ai_use_freq_with_grades.pdf` | `fig_grade_quartile()` |
-| Figure 9 | `ai_demo_experience.pdf` + `txt_ai_demo_feedback_post.pdf` | `fig_demo_experience()`, `fig_demo_feedback_qual()` |
-| Figure 10 | `ai_use_freq_by_demo_section.pdf` + `grade_quartile_by_demo_section.pdf` | `fig_use_freq_by_demo()`, `fig_grade_by_demo()` |
+| Figure 5 | `paired_change_matched.pdf` | `plot_paired_change.py` |
+| Figure 6 | `ai_use_freq_pre_post.pdf` + `txt_ai_use_change_post.pdf` | `fig_ai_frequency()`, `fig_use_change_qual()` |
+| Figure 7 | `txt_ai_verify_correctness_pre_post.pdf` | `fig_verify_correctness_qual()` |
+| Figure 8 | `understanding_eng_mech.pdf` | `fig_understanding()` |
+| Figure 9 | `ai_use_freq_with_grades.pdf` | `fig_grade_quartile()` |
+| Figure 10 | `ai_demo_experience.pdf` + `txt_ai_demo_feedback_post.pdf` | `fig_demo_experience()`, `fig_demo_feedback_qual()` |
+| Figure 11 | `ai_use_freq_by_demo_section.pdf` + `grade_quartile_by_demo_section.pdf` | `fig_use_freq_by_demo()`, `fig_grade_by_demo()` |
 
-Figures 5, 9, and 10 each combine two script outputs into one manuscript float.
+Figures 6, 10, and 11 each combine two script outputs into one manuscript float. Figure 5 (matched sample) was added in the revision; its counts are in `report/paired_*.csv`.
 
 ---
 

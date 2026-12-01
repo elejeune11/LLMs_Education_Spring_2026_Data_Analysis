@@ -89,15 +89,15 @@ def main() -> None:
         os.path.join(OUT, "fig04_impact_codes.csv"), index=False)
 
     _item_counts(df, FREQ, FREQ_ORDER).to_csv(
-        os.path.join(OUT, "fig05_use_frequency.csv"), index=False)
+        os.path.join(OUT, "fig06_use_frequency.csv"), index=False)
     _code_counts(["txt_ai_use_change_post"]).to_csv(
-        os.path.join(OUT, "fig05_use_change_codes.csv"), index=False)
+        os.path.join(OUT, "fig06_use_change_codes.csv"), index=False)
     _code_counts(["txt_ai_verify_correctness_pre", "txt_ai_verify_correctness_post"]).to_csv(
-        os.path.join(OUT, "fig06_verification_codes.csv"), index=False)
+        os.path.join(OUT, "fig07_verification_codes.csv"), index=False)
     _item_counts(df, UNDERSTANDING, LIKERT_ORDER).to_csv(
-        os.path.join(OUT, "fig07_understanding.csv"), index=False)
+        os.path.join(OUT, "fig08_understanding.csv"), index=False)
 
-    # Fig 8: frequency by grade quartile, students with both frequency items at both waves
+    # Fig 9: frequency by grade quartile, students with both frequency items at both waves
     fc = [f"{s}_{w}" for s in FREQ for w in ("pre", "post")]
     p = df[df[fc].notna().all(axis=1) & df["grade_quartile"].notna()]
     rows = []
@@ -109,9 +109,9 @@ def main() -> None:
                     rows.append({"item": s, "timepoint": w, "grade_quartile": q,
                                  "response": level, "count": int((sq == level).sum()),
                                  "n_quartile": len(sq)})
-    pd.DataFrame(rows).to_csv(os.path.join(OUT, "fig08_frequency_by_quartile.csv"), index=False)
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, "fig09_frequency_by_quartile.csv"), index=False)
 
-    # Fig 9: demo experience (demo-section students who attended >= 1) and feedback codes
+    # Fig 10: demo experience (demo-section students who attended >= 1) and feedback codes
     att = pd.to_numeric(df["ai_demos_attended_post"], errors="coerce")
     grp = df[(df["demo_section"] == True) & (att >= 1)]  # noqa: E712
     rows = []
@@ -119,11 +119,11 @@ def main() -> None:
         vc = grp[c].astype("string").value_counts()
         for level, n in vc.items():
             rows.append({"item": c, "response": level, "count": int(n), "n_demo_group": len(grp)})
-    pd.DataFrame(rows).to_csv(os.path.join(OUT, "fig09_demo_experience.csv"), index=False)
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, "fig10_demo_experience.csv"), index=False)
     _code_counts(["txt_ai_demo_feedback_post"]).to_csv(
-        os.path.join(OUT, "fig09_demo_feedback_codes.csv"), index=False)
+        os.path.join(OUT, "fig10_demo_feedback_codes.csv"), index=False)
 
-    # Fig 10: frequency and quartile composition by section group (all respondents)
+    # Fig 11: frequency and quartile composition by section group (all respondents)
     rows = []
     for flag, name in ((True, "Demo section"), (False, "Other sections")):
         g = df[df["demo_section"] == flag]
@@ -138,7 +138,7 @@ def main() -> None:
         for q in GRADE_QUARTILE_ORDER:
             rows.append({"section_group": name, "item": "grade_quartile", "timepoint": "",
                          "response": q, "count": int((gq == q).sum()), "n_group": len(gq)})
-    pd.DataFrame(rows).to_csv(os.path.join(OUT, "fig10_section_comparison.csv"), index=False)
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, "fig11_section_comparison.csv"), index=False)
 
     print(f"Wrote {len(os.listdir(OUT))} files to {OUT}/")
 
